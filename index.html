@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أم ندى للحلويات | الكتالوغ الرسمي - ولاية الشلف حي الحسنية</title>
+    <title>أم ندى للحلويات | الكتالوغ الإلكتروني - ولاية الشلف حي الحسنية</title>
     
     <!-- خطوط عربية فاخرة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     
-    <!-- أيقونات Font Awesome -->
+    <!-- مكتبة أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- مكتبة Tailwind CSS -->
@@ -30,27 +30,29 @@
     </script>
 
     <style>
-        /* خلفية وردية ناعمة بنقشة أنثوية راقية */
+        /* خلفية وردية أنثوية ناعمة بنقشة زهور ونقاط */
         body {
             background-color: #fff5f8;
             background-image: 
-                radial-gradient(#fbcfe8 1.3px, transparent 1.3px),
-                radial-gradient(#f9a8d4 1.3px, #fff5f8 1.3px);
-            background-size: 44px 44px;
-            background-position: 0 0, 22px 22px;
+                radial-gradient(#fbcfe8 1.4px, transparent 1.4px),
+                radial-gradient(#f9a8d4 1.4px, #fff5f8 1.4px);
+            background-size: 46px 46px;
+            background-position: 0 0, 23px 23px;
             font-family: 'Cairo', sans-serif;
             scroll-behavior: smooth;
         }
 
+        /* تأثير زجاجي وردي راقٍ */
         .glass-pink {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1.5px solid rgba(244, 114, 182, 0.3);
         }
 
+        /* زر وردي ملكي بتدرج ذهبي وردي */
         .btn-pink-luxury {
-            background: linear-gradient(135deg, #f43f5e 0%, #db2777 50%, #be185d 100%);
+            background: linear-gradient(135deg, #f43f5e 0%, #db2777 55%, #be185d 100%);
             transition: all 0.25s ease;
         }
         .btn-pink-luxury:hover {
@@ -58,6 +60,7 @@
             box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.45);
         }
 
+        /* حركة ناعمة للزهور */
         @keyframes floatFlower {
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(6deg); }
@@ -66,29 +69,34 @@
             animation: floatFlower 3.5s ease-in-out infinite;
         }
 
-        /* إخفاء عناصر الإدارة عند تفعيل وضع الزبائن */
-        body.client-preview-mode .admin-only {
+        /* وضع الزبائن: إخفاء لوحة الإدارة وأزرار التعديل والحذف تماماً */
+        body.client-view-mode .admin-only {
             display: none !important;
         }
     </style>
 </head>
 <body class="text-gray-800 antialiased selection:bg-pink-200 selection:text-pink-900">
 
-    <!-- صندوق إشعارات أنيق بديل عن alert -->
-    <div id="toastNotification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-pink-900 text-white px-5 py-3 rounded-full shadow-2xl border border-pink-400 text-xs sm:text-sm font-bold transition-all">
+    <!-- صندوق إشعارات عائم (بديل أنيق عن alert) -->
+    <div id="toastNotification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-pink-950 text-white px-5 py-3 rounded-full shadow-2xl border border-pink-400 text-xs sm:text-sm font-bold transition-all">
         <i id="toastIcon" class="fa-solid fa-circle-check text-pink-300 text-base"></i>
         <span id="toastText">تمت العملية بنجاح</span>
     </div>
 
-    <!-- الشريط العلوي للتواصل السريع -->
+    <!-- الشريط العلوي للتواصل السريع وحالة الاتصال بالسحابة -->
     <nav class="bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 text-white py-2.5 px-4 shadow-md sticky top-0 z-40">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
             <div class="flex items-center gap-2 font-bold">
                 <i class="fa-solid fa-location-dot text-amber-200"></i>
                 <span>ولاية الشلف - حي الحسنية</span>
+                <!-- مؤشر حالة الاتصال بـ Firebase -->
+                <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 bg-black/20 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">
+                    <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                    <span id="dbStatusText">جاري الاتصال بالسحابة...</span>
+                </span>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3">
                 <a href="https://wa.me/213657020735" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full font-bold transition">
                     <i class="fa-brands fa-whatsapp text-green-300 text-base"></i>
                     <span dir="ltr">0657020735</span>
@@ -101,7 +109,7 @@
         </div>
     </nav>
 
-    <!-- واجهة الترحيب (Header) -->
+    <!-- واجهة الترحيب (Hero Header) -->
     <header class="pt-7 pb-8 px-4 relative overflow-hidden">
         <div class="absolute -top-12 -right-12 w-56 h-56 bg-pink-300/30 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-12 -left-12 w-64 h-64 bg-rose-300/30 rounded-full blur-3xl pointer-events-none"></div>
@@ -121,7 +129,7 @@
             </div>
 
             <p class="font-tajawal text-gray-600 text-sm sm:text-base max-w-2xl mx-auto mb-5 leading-relaxed">
-                أهلاً بكِ في الكتالوغ الرسمي لـ <strong>أم ندى للحلويات</strong>. تشكيلة فاخرة محضّرة بكل حب وإتقان لجميع مناسباتكم السعيدة في <strong>ولاية الشلف - حي الحسنية</strong>.
+                أهلاً بكِ في الكتالوغ الإلكتروني الرسمي لـ <strong>أم ندى للحلويات</strong>. تشكيلة فاخرة محضّرة بكل حب وإتقان لجميع مناسباتكم السعيدة في <strong>ولاية الشلف - حي الحسنية</strong>.
             </p>
 
             <!-- بطاقات التواصل السريع -->
@@ -140,43 +148,48 @@
                 </a>
             </div>
 
-            <!-- شريط أدوات التحكم للمالك -->
+            <!-- أزرار التحكم السريع -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-4 border-t border-pink-200/80">
-                <button id="toggleModeBtn" onclick="toggleClientPreview()" class="bg-white hover:bg-pink-100 text-pink-800 border-2 border-pink-300 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-eye text-pink-600"></i>
-                    <span id="toggleModeText">معاينة الكتالوغ كزبون (إخفاء لوحة الإضافة)</span>
+                <button id="toggleAdminPanelBtn" onclick="toggleAdminDrawer()" class="admin-only btn-pink-luxury text-white px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md cursor-pointer">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span id="toggleAdminDrawerText">إغلاق لوحة الإضافة</span>
                 </button>
 
-                <button onclick="exportCatalogHTML()" class="bg-gradient-to-r from-amber-500 to-pink-600 hover:opacity-95 text-white px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition cursor-pointer">
+                <button id="toggleClientModeBtn" onclick="toggleClientMode()" class="bg-white hover:bg-pink-100 text-pink-800 border-2 border-pink-300 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-eye text-pink-600"></i>
+                    <span id="toggleClientModeText">وضع الزبائن (إخفاء الإدارة)</span>
+                </button>
+
+                <button onclick="exportStandaloneHTML()" class="bg-gradient-to-r from-amber-500 to-pink-600 hover:opacity-95 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md transition cursor-pointer">
                     <i class="fa-solid fa-download"></i>
-                    <span>تحميل الكتالوغ كملف HTML للمشاركة</span>
+                    <span>تحميل نسخة HTML مستقلة</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- لوحة إضافة / تعديل منتج مباشرة من الهاتف -->
-    <section id="adminPanel" class="admin-only max-w-4xl mx-auto px-4 mb-10">
+    <!-- لوحة إدارة الكتالوغ (مرتبطة مباشرة بـ Firebase Realtime Database) -->
+    <section id="adminPanel" class="admin-only max-w-4xl mx-auto px-4 mb-10 transition-all">
         <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl shadow-pink-200/60 border-2 border-pink-300 relative">
-            <div class="flex items-center justify-between border-b border-pink-100 pb-4 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-4 mb-5">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl shadow-inner">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
                     <div>
-                        <h2 id="formTitle" class="text-lg sm:text-xl font-extrabold text-pink-900">إضافة صنف جديد للكتالوغ</h2>
-                        <p class="text-xs text-gray-500">اختاري الصورة من هاتفك واكتبي الإشهار ونوع الصنف</p>
+                        <h2 id="formTitle" class="text-lg sm:text-xl font-extrabold text-pink-900">لوحة إدارة الكتالوغ السحابية</h2>
+                        <p class="text-xs text-gray-500">كل صنف تضيفينه يُحفظ تلقائياً في السحابة ويظهر لجميع زبائنك</p>
                     </div>
                 </div>
-                <button id="cancelEditBtn" onclick="resetForm()" class="hidden bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">
+                <button id="cancelEditBtn" onclick="resetForm()" class="hidden bg-gray-100 hover:bg-gray-200 text-gray-700 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">
                     إلغاء التعديل
                 </button>
             </div>
 
             <form id="productForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                <input type="hidden" id="editItemId" value="">
+                <input type="hidden" id="editFirebaseKey" value="">
 
-                <!-- 1. رفع الصورة من الهاتف -->
+                <!-- 1. رفع الصورة من معرض الهاتف -->
                 <div>
                     <label class="block text-sm font-extrabold text-pink-900 mb-2">
                         1. صورة الصنف (من معرض الهاتف) <span class="text-rose-500">*</span>
@@ -188,21 +201,21 @@
                                 <i class="fa-solid fa-camera-retro"></i>
                             </div>
                             <p class="text-pink-900 font-extrabold text-sm sm:text-base">اضغطي هنا لاختيار صورة من هاتفك</p>
-                            <p class="text-xs text-pink-600 mt-1">يفتح معرض الصور (الاستوديو) مباشرة</p>
+                            <p class="text-xs text-pink-600 mt-1">يتم ضغط الصورة تلقائياً بجودة عالية لتُحفظ بسرعة في Firebase</p>
                         </div>
 
-                        <!-- معاينة الصورة المختارة -->
+                        <!-- معاينة الصورة قبل النشر -->
                         <div id="imagePreviewWrapper" class="hidden relative max-w-xs mx-auto">
-                            <img id="imagePreview" src="" alt="معاينة" class="w-full h-52 object-cover rounded-2xl shadow-md border-2 border-white">
-                            <span class="mt-2 inline-block bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            <img id="imagePreview" src="" alt="معاينة الصورة" class="w-full h-52 object-cover rounded-2xl shadow-md border-2 border-white">
+                            <span class="mt-2 inline-block bg-pink-600 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow">
                                 <i class="fa-solid fa-rotate ml-1"></i> اضغطي لتغيير الصورة
                             </span>
                         </div>
                     </label>
-                    <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageSelect(event)">
                 </div>
 
-                <!-- 2. اسم الصنف + التصنيف -->
+                <!-- 2. اسم الصنف + نوع الصنف -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="itemName" class="block text-sm font-extrabold text-pink-900 mb-1.5">
@@ -217,66 +230,71 @@
                         </label>
                         <select id="itemCategory" onchange="handleCategoryChange()" class="w-full bg-pink-50/40 border-2 border-pink-200 focus:border-pink-500 focus:bg-white rounded-2xl px-4 py-3 text-sm font-bold text-pink-950 outline-none transition">
                             <option value="حلويات تقليدية">🍯 حلويات تقليدية</option>
-                            <option value="حلويات بريستيج">🎀 حلويات بريستيج والأعراس</option>
+                            <option value="حلويات بريستيج">🎀 حلويات بريستيج</option>
                             <option value="مملحات">🥐 مملحات</option>
                             <option value="كيك وتارتلات">🍰 كيك وتارتلات</option>
                             <option value="مخبوزات">🥖 مخبوزات</option>
-                            <option value="custom">✨ تصنيف مخصص آخر...</option>
+                            <option value="custom">✨ نوع مخصص آخر...</option>
                         </select>
-                        <input type="text" id="customCategoryInput" placeholder="اكتبي اسم التصنيف المخصص هنا..." class="hidden mt-2 w-full bg-white border-2 border-pink-300 focus:border-pink-500 rounded-2xl px-4 py-2.5 text-sm outline-none">
+                        <input type="text" id="customCategoryInput" placeholder="اكتبي التصنيف المخصص هنا..." class="hidden mt-2 w-full bg-white border-2 border-pink-300 focus:border-pink-500 rounded-2xl px-4 py-2.5 text-sm outline-none">
                     </div>
                 </div>
 
-                <!-- 3. نص الإشهار -->
+                <!-- 3. نص الإشهار + زر التوليد الذكي -->
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                         <label for="itemAd" class="text-sm font-extrabold text-pink-900">
-                            4. الإشهار (وصف الصنف تحت الصورة) <span class="text-rose-500">*</span>
+                            4. نص الإشهار (يظهر تحت الصورة) <span class="text-rose-500">*</span>
                         </label>
-                        <button type="button" onclick="generateSmartAd()" class="bg-pink-100 hover:bg-pink-200 text-pink-800 border border-pink-300 px-3 py-1 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
-                            <i class="fa-solid fa-sparkles text-pink-600"></i>
+                        <button type="button" onclick="generateSmartAd()" class="bg-pink-100 hover:bg-pink-200 text-pink-800 border border-pink-300 px-3.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles text-pink-600"></i>
                             <span>توليد إشهار تلقائي جذاب</span>
                         </button>
                     </div>
-                    <textarea id="itemAd" rows="3" required placeholder="اكتبي هنا عبارة إشهارية جذابة تصف مذاق وجودة الحلوى أو المملحات..." class="w-full bg-pink-50/40 border-2 border-pink-200 focus:border-pink-500 focus:bg-white rounded-2xl p-4 text-sm outline-none transition leading-relaxed"></textarea>
+                    <textarea id="itemAd" rows="3" required placeholder="اكتبي هنا وصفاً تسويقياً جذاباً للحلوى أو المملحات..." class="w-full bg-pink-50/40 border-2 border-pink-200 focus:border-pink-500 focus:bg-white rounded-2xl p-4 text-sm outline-none transition leading-relaxed"></textarea>
                 </div>
 
-                <!-- زر الحفظ والإضافة -->
+                <!-- زر النشر والحفظ في Firebase -->
                 <button type="submit" id="submitBtn" class="w-full btn-pink-luxury text-white py-3.5 px-6 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 shadow-lg cursor-pointer">
-                    <i class="fa-solid fa-plus-circle text-lg"></i>
-                    <span id="submitBtnText">إضافة إلى الكتالوغ</span>
+                    <i id="submitBtnIcon" class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                    <span id="submitBtnText">حفظ ونشر في الكتالوغ</span>
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- شريط البحث والفلترة حسب التصنيف -->
+    <!-- شريط التصفية والبحث الفوري -->
     <section class="max-w-7xl mx-auto px-4 mb-8">
         <div class="glass-pink rounded-3xl p-4 sm:p-5 shadow-md border border-pink-200">
             <div class="max-w-md mx-auto mb-4 relative">
-                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ابحثي في الكتالوغ..." class="w-full bg-white border-2 border-pink-200 focus:border-pink-500 rounded-full py-2.5 pr-11 pl-4 text-sm outline-none transition">
+                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ابحثي باسم الصنف أو الإشهار..." class="w-full bg-white border-2 border-pink-200 focus:border-pink-500 rounded-full py-2.5 pr-11 pl-4 text-sm outline-none transition">
                 <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-pink-400"></i>
             </div>
 
-            <!-- أزرار التصنيفات الديناميكية -->
-            <div id="filterContainer" class="flex flex-wrap items-center justify-center gap-2">
-                <!-- تتولد تلقائياً حسب التصنيفات الموجودة -->
-            </div>
+            <!-- أزرار التصنيفات -->
+            <div id="filterContainer" class="flex flex-wrap items-center justify-center gap-2"></div>
         </div>
     </section>
 
     <!-- شبكة عرض الكتالوغ -->
     <main class="max-w-7xl mx-auto px-4 pb-24">
+        <!-- مؤشر التحميل من السحابة -->
+        <div id="loadingState" class="text-center py-16 glass-pink rounded-3xl border border-pink-200 max-w-xl mx-auto">
+            <div class="inline-block w-12 h-12 border-4 border-pink-200 border-t-pink-600 rounded-full animate-spin mb-3"></div>
+            <h3 class="text-lg font-extrabold text-pink-900">جاري تحميل تشكيلة أم ندى للحلويات...</h3>
+            <p class="text-xs text-gray-500 mt-1">يتم جلب الأصناف من قاعدة البيانات السحابية</p>
+        </div>
+
         <!-- حالة الكتالوغ الفارغ -->
-        <div id="emptyState" class="text-center py-14 px-6 glass-pink rounded-3xl border-2 border-dashed border-pink-300 max-w-2xl mx-auto">
+        <div id="emptyState" class="hidden text-center py-14 px-6 glass-pink rounded-3xl border-2 border-dashed border-pink-300 max-w-2xl mx-auto">
             <div class="text-5xl mb-3">🧁🎀</div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-pink-900 mb-2">الكتالوغ جاهز لاستقبال إبداعاتك!</h3>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-pink-900 mb-2">الكتالوغ السحابي جاهز لاستقبال إبداعاتك!</h3>
             <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                استخدمي لوحة الإضافة في الأعلى لتحميل صور الحلويات والمملحات مباشرة من معرض هاتفك، واختيار نوعها وكتابة الإشهار الخاص بكل صنف.
+                استخدمي لوحة الإدارة في الأعلى لرفع صور الحلويات والمملحات من هاتفك؛ ستُحفظ مباشرة في السحابة وتظهر لجميع الزبائن.
             </p>
-            <a href="#adminPanel" class="admin-only inline-flex items-center gap-2 btn-pink-luxury text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-md">
-                <i class="fa-solid fa-arrow-up"></i>
-                <span>ابدئي بإضافة أول صورة الآن</span>
+            <a href="#adminPanel" onclick="openAdminDrawer()" class="admin-only inline-flex items-center gap-2 btn-pink-luxury text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-md">
+                <i class="fa-solid fa-plus"></i>
+                <span>أضيفي أول صنف الآن</span>
             </a>
         </div>
 
@@ -284,26 +302,49 @@
         <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
     </main>
 
-    <!-- نافذة تكبير الصورة ومعاينتها -->
-    <div id="imageModal" onclick="closeImageModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/70 backdrop-blur-sm">
+    <!-- نافذة معاينة الصنف وتكبير الصورة -->
+    <div id="imageModal" onclick="closeImageModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/75 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-2 border-pink-300 relative">
-            <button onclick="forceCloseModal()" class="absolute top-3 left-3 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-pink-600 text-pink-700 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
+            <button onclick="forceCloseModal()" class="absolute top-3 left-3 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-pink-600 text-pink-700 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <img id="modalImg" src="" alt="" class="w-full max-h-[65vh] object-contain bg-pink-50">
+            <img id="modalImg" src="" alt="" class="w-full max-h-[60vh] object-contain bg-pink-50">
             <div class="p-5 bg-gradient-to-b from-white to-pink-50">
                 <span id="modalCat" class="inline-block bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2"></span>
                 <h3 id="modalTitle" class="text-xl font-extrabold text-pink-950 mb-2"></h3>
                 <p id="modalAd" class="text-gray-700 text-sm leading-relaxed font-tajawal mb-4"></p>
+                <div class="flex items-center justify-between text-xs text-pink-900 font-bold mb-3 pt-2 border-t border-pink-100">
+                    <span><i class="fa-solid fa-location-dot text-pink-600 ml-1"></i>ولاية الشلف - حي الحسنية</span>
+                    <span dir="ltr">0657020735</span>
+                </div>
                 <div class="flex items-center gap-2">
-                    <a id="modalWa" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <a id="modalWa" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>اطلبي عبر واتساب (0657020735)</span>
+                        <span>اطلبي الآن عبر واتساب</span>
                     </a>
-                    <a href="https://www.facebook.com/had.jer.593877" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-xl flex items-center justify-center transition">
+                    <a href="https://www.facebook.com/had.jer.593877" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-xl flex items-center justify-center transition shadow">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف المخصصة (بديل أنيق عن confirm) -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-pink-300">
+            <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-pink-950 mb-1">حذف الصنف من الكتالوغ؟</h3>
+            <p id="deleteConfirmName" class="text-xs text-gray-600 mb-5">سيتم حذف هذا الصنف نهائياً من قاعدة البيانات السحابية.</p>
+            <div class="flex items-center gap-2.5">
+                <button onclick="confirmDeleteProduct()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-2.5 rounded-xl font-bold text-sm transition cursor-pointer">
+                    نعم، احذف
+                </button>
+                <button onclick="closeDeleteModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer">
+                    إلغاء
+                </button>
             </div>
         </div>
     </div>
@@ -318,7 +359,7 @@
             <div class="flex flex-wrap items-center justify-center gap-3 mb-6 text-xs sm:text-sm">
                 <div class="bg-white/90 px-4 py-2.5 rounded-2xl border border-pink-300 font-bold text-pink-900 flex items-center gap-2">
                     <i class="fa-solid fa-location-dot text-pink-600"></i>
-                    <span>ولاية الشلف - حي الحسنية</span>
+                    <span>المكان: ولاية الشلف - حي الحسنية</span>
                 </div>
                 <a href="https://wa.me/213657020735" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-2xl font-bold flex items-center gap-2 shadow-sm transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -331,58 +372,56 @@
             </div>
 
             <p class="text-xs text-pink-800/75 font-bold">
-                © أم ندى للحلويات - ولاية الشلف، حي الحسنية
+                © جميع الحقوق محفوظة لـ <strong>أم ندى للحلويات</strong> - ولاية الشلف، حي الحسنية
             </p>
         </div>
     </footer>
 
     <!-- زر واتساب عائم -->
-    <a href="https://wa.me/213657020735?text=السلام%20عليكم%20أم%20ندى%20للحلويات،%20أريد%20الاستفسار%20عن%20الطلبيات" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="fixed bottom-5 left-5 z-40 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-3xl border-2 border-white transition transform hover:scale-110">
+    <a href="https://wa.me/213657020735?text=السلام%20عليكم%20أم%20ندى%20للحلويات،%20أريد%20الاستفسار%20عن%20الطلبيات" target="_blank" rel="noopener noreferrer" aria-label="تواصلي عبر واتساب" class="fixed bottom-5 left-5 z-40 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-3xl border-2 border-white transition transform hover:scale-110">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
     <script>
-        const STORAGE_KEY = 'oum_nada_sweets_catalog_v1';
+        // رابط قاعدة بيانات Firebase Realtime Database الخاصة بك
+        const FIREBASE_DB_URL = 'https://gateau-chlef-default-rtdb.firebaseio.com';
+        const PRODUCTS_ENDPOINT = `${FIREBASE_DB_URL}/products.json`;
+
+        // التصنيفات الأساسية الافتراضية
+        const DEFAULT_CATEGORIES = ['الكل', 'حلويات تقليدية', 'حلويات بريستيج', 'مملحات', 'كيك وتارتلات', 'مخبوزات'];
+
         let products = [];
         let selectedCategoryFilter = 'الكل';
         let currentBase64Image = '';
         let isClientMode = false;
+        let isAdminDrawerOpen = true;
+        let pendingDeleteKey = null;
 
-        // تحميل البيانات المحفوظة عند فتح الصفحة
-        function loadProducts() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    products = JSON.parse(saved);
-                }
-            } catch (e) {
-                console.error('خطأ في قراءة التخزين المحلي:', e);
-                products = [];
-            }
-            renderFilters();
-            renderCatalog();
-        }
+        // تحديث شارة حالة الاتصال بالسحابة
+        function setDbStatus(state, text) {
+            const dot = document.getElementById('dbStatusDot');
+            const label = document.getElementById('dbStatusText');
+            label.textContent = text;
 
-        // حفظ البيانات في المتصفح
-        function saveProducts() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-                return true;
-            } catch (e) {
-                showToast('ذاكرة المتصفح ممتلئة! قومي بتحميل ملف HTML لحفظ عملك.', 'error');
-                return false;
+            dot.className = 'w-2 h-2 rounded-full ';
+            if (state === 'connected') {
+                dot.className += 'bg-green-300';
+            } else if (state === 'syncing') {
+                dot.className += 'bg-amber-300 animate-ping';
+            } else {
+                dot.className += 'bg-rose-300';
             }
         }
 
-        // إشعار مرئي أنيق
+        // عرض إشعار عائم للمستخدم
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toastNotification');
             const text = document.getElementById('toastText');
             const icon = document.getElementById('toastIcon');
 
             text.textContent = message;
-            icon.className = type === 'error' 
-                ? 'fa-solid fa-triangle-exclamation text-amber-300 text-base' 
+            icon.className = type === 'error'
+                ? 'fa-solid fa-triangle-exclamation text-amber-300 text-base'
                 : 'fa-solid fa-circle-check text-pink-300 text-base';
 
             toast.classList.remove('hidden');
@@ -392,11 +431,44 @@
             window.toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
-            }, 3200);
+            }, 3400);
         }
 
-        // ضغط الصورة المرفوعة من الهاتف تلقائياً للحفاظ على الجودة وسرعة الأداء
-        function handleImageUpload(event) {
+        // جلب جميع المنتجات من Firebase Realtime Database
+        async function fetchProductsFromFirebase() {
+            setDbStatus('syncing', 'جاري الاتصال بالسحابة...');
+            const loadingEl = document.getElementById('loadingState');
+
+            try {
+                const response = await fetch(PRODUCTS_ENDPOINT);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+
+                if (data && typeof data === 'object') {
+                    products = Object.keys(data).map(key => ({
+                        firebaseKey: key,
+                        ...data[key]
+                    })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                } else {
+                    products = [];
+                }
+
+                setDbStatus('connected', 'متصل بالسحابة');
+            } catch (error) {
+                console.error('خطأ في جلب البيانات من Firebase:', error);
+                setDbStatus('error', 'تعذر الاتصال بالسحابة');
+                showToast('تعذر الاتصال بقاعدة البيانات، تحققي من الإنترنت أو قواعد Firebase.', 'error');
+            } finally {
+                loadingEl.classList.add('hidden');
+                renderFilters();
+                renderCatalog();
+            }
+        }
+
+        // ضغط الصورة المرفوعة من الهاتف إلى Base64 بجودة ممتازة وحجم خفيف يناسب Firebase
+        function handleImageSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
 
@@ -405,20 +477,19 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 900;
-                    const MAX_HEIGHT = 900;
+                    const MAX_DIM = 850;
                     let width = img.width;
                     let height = img.height;
 
                     if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height *= MAX_WIDTH / width;
-                            width = MAX_WIDTH;
+                        if (width > MAX_DIM) {
+                            height = Math.round(height * (MAX_DIM / width));
+                            width = MAX_DIM;
                         }
                     } else {
-                        if (height > MAX_HEIGHT) {
-                            width *= MAX_HEIGHT / height;
-                            height = MAX_HEIGHT;
+                        if (height > MAX_DIM) {
+                            width = Math.round(width * (MAX_DIM / height));
+                            height = MAX_DIM;
                         }
                     }
 
@@ -427,7 +498,7 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    currentBase64Image = canvas.toDataURL('image/jpeg', 0.82);
+                    currentBase64Image = canvas.toDataURL('image/jpeg', 0.8);
 
                     document.getElementById('imagePreview').src = currentBase64Image;
                     document.getElementById('uploadPlaceholder').classList.add('hidden');
@@ -438,7 +509,7 @@
             reader.readAsDataURL(file);
         }
 
-        // إظهار حقل التصنيف المخصص عند اختياره
+        // إظهار/إخفاء حقل التصنيف المخصص
         function handleCategoryChange() {
             const select = document.getElementById('itemCategory');
             const customInput = document.getElementById('customCategoryInput');
@@ -452,12 +523,12 @@
             }
         }
 
-        // توليد نص إشهاري تلقائي حسب التصنيف واسم الصنف
+        // توليد إشهار تسويقي تلقائي جذاب حسب النوع
         function generateSmartAd() {
             const name = document.getElementById('itemName').value.trim() || 'هذا الصنف المميز';
             const selectVal = document.getElementById('itemCategory').value;
-            const category = selectVal === 'custom' 
-                ? (document.getElementById('customCategoryInput').value.trim() || 'حلويات') 
+            const category = selectVal === 'custom'
+                ? (document.getElementById('customCategoryInput').value.trim() || 'حلويات')
                 : selectVal;
 
             const templates = {
@@ -470,11 +541,11 @@
 
             const adText = templates[category] || `🌸 إبداع جديد من أم ندى للحلويات: ${name} بجودة عالية ومذاق رائع يبيّض وجهك أمام ضيوفك. متوفر حسب الطلب في ولاية الشلف - حي الحسنية!`;
             document.getElementById('itemAd').value = adText;
-            showToast('تم توليد نص إشهاري جذاب!');
+            showToast('تم توليد إشهار تلقائي جذاب! ✨');
         }
 
-        // إضافة أو تحديث منتج
-        function handleFormSubmit(event) {
+        // إرسال وحفظ أو تعديل الصنف في Firebase Realtime Database
+        async function handleFormSubmit(event) {
             event.preventDefault();
 
             if (!currentBase64Image) {
@@ -484,67 +555,95 @@
 
             const name = document.getElementById('itemName').value.trim();
             const selectVal = document.getElementById('itemCategory').value;
-            const category = selectVal === 'custom' 
-                ? document.getElementById('customCategoryInput').value.trim() 
+            const category = selectVal === 'custom'
+                ? document.getElementById('customCategoryInput').value.trim()
                 : selectVal;
             const ad = document.getElementById('itemAd').value.trim();
-            const editId = document.getElementById('editItemId').value;
+            const editKey = document.getElementById('editFirebaseKey').value;
 
             if (!name || !category || !ad) {
                 showToast('يرجى ملء جميع الحقول المطلوبة.', 'error');
                 return;
             }
 
-            if (editId) {
-                const index = products.findIndex(p => p.id === Number(editId));
-                if (index !== -1) {
-                    products[index] = {
-                        ...products[index],
-                        image: currentBase64Image,
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'جاري الحفظ في السحابة...';
+            setDbStatus('syncing', 'جاري الحفظ...');
+
+            try {
+                if (editKey) {
+                    const existing = products.find(p => p.firebaseKey === editKey);
+                    const updatedPayload = {
                         name,
                         category,
-                        ad
+                        ad,
+                        image: currentBase64Image,
+                        createdAt: existing ? existing.createdAt : Date.now()
                     };
-                }
-                showToast('تم تحديث الصنف بنجاح! ✨');
-            } else {
-                const newProduct = {
-                    id: Date.now(),
-                    image: currentBase64Image,
-                    name,
-                    category,
-                    ad
-                };
-                products.unshift(newProduct);
-                showToast('تمت إضافة الصنف إلى الكتالوغ! 🌸');
-            }
 
-            saveProducts();
-            resetForm();
-            renderFilters();
-            renderCatalog();
+                    const res = await fetch(`${FIREBASE_DB_URL}/products/${editKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedPayload)
+                    });
+                    if (!res.ok) throw new Error('فشل التحديث في Firebase');
+
+                    showToast('تم حفظ التعديلات في السحابة بنجاح! ✨');
+                } else {
+                    const newPayload = {
+                        name,
+                        category,
+                        ad,
+                        image: currentBase64Image,
+                        createdAt: Date.now()
+                    };
+
+                    const res = await fetch(PRODUCTS_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newPayload)
+                    });
+                    if (!res.ok) throw new Error('فشل الإرسال إلى Firebase');
+
+                    showToast('تم الحفظ والنشر في الكتالوغ السحابي! 🌸');
+                }
+
+                resetForm();
+                await fetchProductsFromFirebase();
+                setDbStatus('connected', 'تم الحفظ • متصل');
+            } catch (error) {
+                console.error('خطأ في الحفظ:', error);
+                setDbStatus('error', 'خطأ في الحفظ');
+                showToast('حدث خطأ أثناء الحفظ في Firebase، حاولي مجدداً.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = document.getElementById('editFirebaseKey').value ? 'حفظ التعديلات' : 'حفظ ونشر في الكتالوغ';
+            }
         }
 
-        // إعادة ضبط النموذج
+        // إعادة ضبط نموذج الإدارة
         function resetForm() {
             document.getElementById('productForm').reset();
-            document.getElementById('editItemId').value = '';
+            document.getElementById('editFirebaseKey').value = '';
             document.getElementById('customCategoryInput').classList.add('hidden');
             document.getElementById('customCategoryInput').required = false;
             currentBase64Image = '';
             document.getElementById('uploadPlaceholder').classList.remove('hidden');
             document.getElementById('imagePreviewWrapper').classList.add('hidden');
-            document.getElementById('formTitle').textContent = 'إضافة صنف جديد للكتالوغ';
-            document.getElementById('submitBtnText').textContent = 'إضافة إلى الكتالوغ';
+            document.getElementById('formTitle').textContent = 'لوحة إدارة الكتالوغ السحابية';
+            document.getElementById('submitBtnText').textContent = 'حفظ ونشر في الكتالوغ';
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
-        // تعديل صنف موجود
-        function editProduct(id) {
-            const item = products.find(p => p.id === id);
+        // تعبئة النموذج لتعديل صنف
+        function editProduct(firebaseKey) {
+            const item = products.find(p => p.firebaseKey === firebaseKey);
             if (!item) return;
 
-            document.getElementById('editItemId').value = item.id;
+            openAdminDrawer();
+            document.getElementById('editFirebaseKey').value = item.firebaseKey;
             document.getElementById('itemName').value = item.name;
             document.getElementById('itemAd').value = item.ad;
 
@@ -572,29 +671,64 @@
             document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // حذف صنف
-        function deleteProduct(id) {
-            products = products.filter(p => p.id !== id);
-            saveProducts();
-            renderFilters();
-            renderCatalog();
-            showToast('تم حذف الصنف من الكتالوغ.');
+        // فتح نافذة تأكيد الحذف
+        function requestDeleteProduct(firebaseKey) {
+            const item = products.find(p => p.firebaseKey === firebaseKey);
+            if (!item) return;
+            pendingDeleteKey = firebaseKey;
+            document.getElementById('deleteConfirmName').textContent = `سيتم حذف "${item.name}" نهائياً من قاعدة البيانات السحابية.`;
+            const modal = document.getElementById('deleteConfirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        // بناء أزرار التصنيفات تلقائياً
+        function closeDeleteModal() {
+            pendingDeleteKey = null;
+            const modal = document.getElementById('deleteConfirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // تنفيذ الحذف من Firebase مباشرة
+        async function confirmDeleteProduct() {
+            if (!pendingDeleteKey) return;
+            const keyToDelete = pendingDeleteKey;
+            closeDeleteModal();
+            setDbStatus('syncing', 'جاري الحذف...');
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/products/${keyToDelete}.json`, {
+                    method: 'DELETE'
+                });
+                if (!res.ok) throw new Error('فشل الحذف');
+
+                products = products.filter(p => p.firebaseKey !== keyToDelete);
+                renderFilters();
+                renderCatalog();
+                setDbStatus('connected', 'تم الحذف • متصل');
+                showToast('تم حذف الصنف من الكتالوغ بنجاح.');
+            } catch (error) {
+                console.error('خطأ في الحذف:', error);
+                setDbStatus('error', 'خطأ في الحذف');
+                showToast('تعذر حذف الصنف من السحابة، حاولي مجدداً.', 'error');
+            }
+        }
+
+        // بناء أزرار التصفية حسب النوع
         function renderFilters() {
             const container = document.getElementById('filterContainer');
-            const categories = ['الكل', ...new Set(products.map(p => p.category))];
+            const dynamicCats = products.map(p => p.category);
+            const allCats = Array.from(new Set([...DEFAULT_CATEGORIES, ...dynamicCats]));
 
-            if (!categories.includes(selectedCategoryFilter)) {
+            if (!allCats.includes(selectedCategoryFilter)) {
                 selectedCategoryFilter = 'الكل';
             }
 
-            container.innerHTML = categories.map(cat => {
+            container.innerHTML = allCats.map(cat => {
                 const count = cat === 'الكل' ? products.length : products.filter(p => p.category === cat).length;
                 const isActive = selectedCategoryFilter === cat;
-                const activeClasses = isActive 
-                    ? 'btn-pink-luxury text-white shadow-sm' 
+                const activeClasses = isActive
+                    ? 'btn-pink-luxury text-white shadow-sm'
                     : 'bg-white hover:bg-pink-100 text-pink-900 border border-pink-200';
 
                 return `
@@ -611,7 +745,7 @@
             renderCatalog();
         }
 
-        // بناء رابط واتساب مخصص لكل صنف
+        // توليد رابط واتساب مخصص لكل صنف
         function getWhatsappLink(itemName) {
             const msg = `السلام عليكم أم ندى للحلويات 🌸، أريد الاستفسار وطلب: "${itemName}" من كتالوغكم.`;
             return `https://wa.me/213657020735?text=${encodeURIComponent(msg)}`;
@@ -623,14 +757,6 @@
             const emptyState = document.getElementById('emptyState');
             const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
 
-            const filtered = products.filter(item => {
-                const matchCat = selectedCategoryFilter === 'الكل' || item.category === selectedCategoryFilter;
-                const matchSearch = item.name.toLowerCase().includes(searchQuery) || 
-                                    item.ad.toLowerCase().includes(searchQuery) || 
-                                    item.category.toLowerCase().includes(searchQuery);
-                return matchCat && matchSearch;
-            });
-
             if (products.length === 0) {
                 emptyState.classList.remove('hidden');
                 grid.innerHTML = '';
@@ -639,11 +765,19 @@
                 emptyState.classList.add('hidden');
             }
 
+            const filtered = products.filter(item => {
+                const matchCat = selectedCategoryFilter === 'الكل' || item.category === selectedCategoryFilter;
+                const matchSearch = (item.name || '').toLowerCase().includes(searchQuery) ||
+                                    (item.ad || '').toLowerCase().includes(searchQuery) ||
+                                    (item.category || '').toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
             if (filtered.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full text-center py-12 glass-pink rounded-3xl border border-pink-200">
-                        <p class="text-pink-900 font-bold text-base mb-2">لا توجد نتائج مطابقة لبحثك 🌸</p>
-                        <button onclick="document.getElementById('searchInput').value=''; selectFilter('الكل');" class="btn-pink-luxury text-white px-5 py-2 rounded-full text-xs font-bold">عرض الكل</button>
+                        <p class="text-pink-900 font-bold text-base mb-2">لا توجد أصناف مطابقة في هذا القسم حالياً 🌸</p>
+                        <button onclick="document.getElementById('searchInput').value=''; selectFilter('الكل');" class="btn-pink-luxury text-white px-5 py-2 rounded-full text-xs font-bold cursor-pointer">عرض جميع الأصناف</button>
                     </div>
                 `;
                 return;
@@ -652,29 +786,29 @@
             grid.innerHTML = filtered.map(item => `
                 <article class="bg-white rounded-3xl overflow-hidden shadow-lg shadow-pink-200/50 border-2 border-pink-100 hover:border-pink-400 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
                     <div>
-                        <!-- الصورة -->
-                        <div class="relative h-64 sm:h-72 bg-pink-50 overflow-hidden cursor-pointer" onclick="openImageModal(${item.id})">
-                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- صورة الصنف -->
+                        <div class="relative h-64 sm:h-72 bg-pink-50 overflow-hidden cursor-pointer" onclick="openImageModal('${item.firebaseKey}')">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             
                             <!-- شارة النوع -->
                             <span class="absolute top-3 right-3 bg-white/95 text-pink-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm border border-pink-200">
                                 ${item.category}
                             </span>
 
-                            <!-- أزرار التحكم للمالك (تعديل / حذف) -->
+                            <!-- أزرار الإدارة (تعديل وحذف) -->
                             <div class="admin-only absolute top-3 left-3 flex items-center gap-1.5" onclick="event.stopPropagation()">
-                                <button onclick="editProduct(${item.id})" title="تعديل" class="w-9 h-9 rounded-full bg-white/95 hover:bg-amber-500 text-amber-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
+                                <button onclick="editProduct('${item.firebaseKey}')" title="تعديل الصنف" class="w-9 h-9 rounded-full bg-white/95 hover:bg-amber-500 text-amber-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-pen text-xs"></i>
                                 </button>
-                                <button onclick="deleteProduct(${item.id})" title="حذف" class="w-9 h-9 rounded-full bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
+                                <button onclick="requestDeleteProduct('${item.firebaseKey}')" title="حذف الصنف" class="w-9 h-9 rounded-full bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer">
                                     <i class="fa-solid fa-trash text-xs"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- اسم الصنف والإشهار -->
+                        <!-- اسم الصنف ونص الإشهار -->
                         <div class="p-5">
-                            <h3 onclick="openImageModal(${item.id})" class="text-lg sm:text-xl font-extrabold text-pink-950 mb-2.5 group-hover:text-pink-600 transition cursor-pointer">
+                            <h3 onclick="openImageModal('${item.firebaseKey}')" class="text-lg sm:text-xl font-extrabold text-pink-950 mb-2.5 group-hover:text-pink-600 transition cursor-pointer">
                                 ${item.name}
                             </h3>
 
@@ -686,7 +820,7 @@
                         </div>
                     </div>
 
-                    <!-- بيانات التواصل تحت كل نوع -->
+                    <!-- بيانات التواصل تحت كل بطاقة -->
                     <div class="px-5 pb-5 pt-2 border-t border-pink-100 bg-pink-50/30">
                         <div class="flex items-center justify-between text-[11px] sm:text-xs text-pink-900 font-bold mb-3">
                             <span><i class="fa-solid fa-location-dot text-pink-600 ml-1"></i>ولاية الشلف - حي الحسنية</span>
@@ -707,19 +841,39 @@
             `).join('');
         }
 
-        // تبديل وضع المعاينة للزبائن (إخفاء/إظهار لوحة الإضافة)
-        function toggleClientPreview() {
-            isClientMode = !isClientMode;
-            document.body.classList.toggle('client-preview-mode', isClientMode);
-            const btnText = document.getElementById('toggleModeText');
-            btnText.textContent = isClientMode 
-                ? 'العودة لوضع الإدارة (إظهار لوحة الإضافة)' 
-                : 'معاينة الكتالوغ كزبون (إخفاء لوحة الإضافة)';
+        // فتح/إغلاق لوحة الإدارة
+        function toggleAdminDrawer() {
+            isAdminDrawerOpen = !isAdminDrawerOpen;
+            const panel = document.getElementById('adminPanel');
+            const text = document.getElementById('toggleAdminDrawerText');
+            if (isAdminDrawerOpen) {
+                panel.classList.remove('hidden');
+                text.textContent = 'إغلاق لوحة الإضافة';
+            } else {
+                panel.classList.add('hidden');
+                text.textContent = 'فتح لوحة إدارة الكتالوغ (إضافة وحذف)';
+            }
         }
 
-        // نافذة تكبير الصورة
-        function openImageModal(id) {
-            const item = products.find(p => p.id === id);
+        function openAdminDrawer() {
+            isAdminDrawerOpen = true;
+            document.getElementById('adminPanel').classList.remove('hidden');
+            document.getElementById('toggleAdminDrawerText').textContent = 'إغلاق لوحة الإضافة';
+        }
+
+        // تبديل وضع الزبائن (إخفاء الإدارة وأزرار الحذف تماماً)
+        function toggleClientMode() {
+            isClientMode = !isClientMode;
+            document.body.classList.toggle('client-view-mode', isClientMode);
+            const btnText = document.getElementById('toggleClientModeText');
+            btnText.textContent = isClientMode
+                ? 'العودة لوضع الإدارة'
+                : 'وضع الزبائن (إخفاء الإدارة)';
+        }
+
+        // معاينة الصنف في نافذة منبثقة
+        function openImageModal(firebaseKey) {
+            const item = products.find(p => p.firebaseKey === firebaseKey);
             if (!item) return;
 
             document.getElementById('modalImg').src = item.image;
@@ -743,21 +897,12 @@
             modal.classList.remove('flex');
         }
 
-        // تصدير الكتالوغ كملف HTML مستقل مدمج بالصور لمشاركته مع الزبائن
-        function exportCatalogHTML() {
-            if (products.length === 0) {
-                showToast('أضيفي صنفاً واحداً على الأقل قبل تحميل الكتالوغ!', 'error');
-                return;
-            }
-
+        // تصدير نسخة HTML مستقلة مدمجة بالبيانات الحالية
+        function exportStandaloneHTML() {
             const cloneDoc = document.documentElement.cloneNode(true);
-            cloneDoc.querySelector('body').classList.add('client-preview-mode');
+            cloneDoc.querySelector('body').classList.add('client-view-mode');
             const adminEl = cloneDoc.querySelector('#adminPanel');
             if (adminEl) adminEl.remove();
-
-            const scriptTag = cloneDoc.createElement('script');
-            scriptTag.textContent = `window.addEventListener('DOMContentLoaded', () => { products = ${JSON.stringify(products)}; renderFilters(); renderCatalog(); });`;
-            cloneDoc.querySelector('body').appendChild(scriptTag);
 
             const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
             const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -771,12 +916,12 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            showToast('تم تحميل ملف الكتالوغ بنجاح! جاهز للمشاركة 🌸');
+            showToast('تم تحميل نسخة الكتالوغ بنجاح! 🌸');
         }
 
-        // تشغيل عند التحميل
+        // جلب البيانات تلقائياً عند فتح الصفحة
         window.onload = function() {
-            loadProducts();
+            fetchProductsFromFirebase();
         };
     </script>
 </body>
